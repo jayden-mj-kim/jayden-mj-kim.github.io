@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Survey: Generative AI &amp; Performance Self-Esteem</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent: #2563eb;
+      --border: #e4e4e7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 36px 20px 80px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .back-link { display: inline-block; margin-bottom: 18px; color: var(--accent); text-decoration: none; font-size: 0.92rem; }
+    h1 { font-size: 1.9rem; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.98rem; margin-bottom: 24px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 1.2rem; margin-bottom: 14px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 500; margin-bottom: 6px; font-size: 0.95rem; }
+    select, input[type="range"] { width: 100%; }
+    select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .scale-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .consent { display: flex; gap: 8px; align-items: flex-start; font-size: 0.88rem; color: var(--muted); margin: 16px 0; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: #f4f4f5;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 0.82rem; color: var(--muted); }
+    .status-msg { margin-top: 10px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="./index.html">&larr; Back to Portfolio</a>
+    <h1>Live AI &amp; Self-Esteem Survey</h1>
+    <p class="subtitle">
+      An interactive follow-up to the published JEI study (<em>n</em> = 121 adults).
+      Responses are completely anonymous and update the live scatter plot below.
+    </p>
+
+    <div class="card">
+      <h2>1. Take the Survey (~1 min)</h2>
+      <form id="surveyForm">
+        <div class="field">
+          <label for="age_group">Age Group</label>
+          <select id="age_group" required>
+            <option value="">Select...</option>
+            <option value="Under 18">Under 18</option>
+            <option value="18-24">18–24</option>
+            <option value="25-34">25–34</option>
+            <option value="35-44">35–44</option>
+            <option value="45+">45+</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="ai_freq">How frequently do you use Generative AI tools? (<span id="ai_freq_val">3</span> / 5)</label>
+          <input type="range" id="ai_freq" min="1" max="5" step="1" value="3" />
+          <div class="scale-labels"><span>1 (Never)</span><span>3 (Weekly)</span><span>5 (Multiple times daily)</span></div>
+        </div>
+
+        <!-- 아래 4개 문항을 JEI 논문에서 사용한 수행 자존감(Performance Self-Esteem) 척도 문항으로 교체하세요 -->
+        <div class="field">
+          <label for="se_1">I feel confident about my abilities. (<span id="se_1_val">3</span> / 5)</label>
+          <input type="range" id="se_1" min="1" max="5" step="1" value="3" />
+        </div>
+        <div class="field">
+          <label for="se_2">I feel frustrated or rattled about my performance. (reverse-coded later if needed) (<span id="se_2_val">3</span> / 5)</label>
+          <input type="range" id="se_2" min="1" max="5" step="1" value="3" />
+        </div>
+        <div class="field">
+          <label for="se_3">I feel that I have trouble understanding things that I read. (<span id="se_3_val">3</span> / 5)</label>
+          <input type="range" id="se_3" min="1" max="5" step="1" value="3" />
+        </div>
+        <div class="field">
+          <label for="se_4">I feel as smart as others. (<span id="se_4_val">3</span> / 5)</label>
+          <input type="range" id="se_4" min="1" max="5" step="1" value="3" />
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="consent" required />
+          <span>I understand this survey is anonymous, voluntary, and separate from the original published JEI dataset.</span>
+        </label>
+
+        <button type="submit" id="submitBtn">Submit &amp; Update Live Data</button>
+        <p class="status-msg" id="statusMsg"></p>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>2. Live Results (Separate from Original JEI n=121 Study)</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value" id="liveCount">0</div>
+          <div class="stat-label">Live Responses (n)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="liveR">N/A</div>
+          <div class="stat-label">Pearson Correlation (r)</div>
+        </div>
+      </div>
+      <canvas id="scatterChart" height="220"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzGMhb78HIOkVSZ_KAW2GaXkQFMZupzaHGBWejSlxUxGbKTcXFOjDZmiN_91AFDgYNj0w/exec';
+
+    const sliderIds = ['ai_freq', 'se_1', 'se_2', 'se_3', 'se_4'];
+    sliderIds.forEach(id => {
+      const el = document.getElementById(id);
+      const out = document.getElementById(id + '_val');
+      el.addEventListener('input', () => { out.textContent = el.value; });
+    });
+
+    const ctx = document.getElementById('scatterChart').getContext('2d');
+    const chart = new Chart(ctx, {
+      type: 'scatter',
+      data: {
+        datasets: [{
+          label: 'Live Web Responses',
+          data: [],
+          backgroundColor: 'rgba(37, 99, 235, 0.65)',
+          pointRadius: 6
+        }]
+      },
+      options: {
+        scales: {
+          x: { title: { display: true, text: 'AI Usage Frequency (1–5)' }, min: 0.5, max: 5.5 },
+          y: { title: { display: true, text: 'Performance Self-Esteem Mean (1–5)' }, min: 0.5, max: 5.5 }
+        }
+      }
+    });
+
+    async function loadLiveData() {
+      if (APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+        document.getElementById('statusMsg').textContent = 'Demo mode: add your Apps Script URL to enable live saving.';
+        return;
+      }
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const json = await res.json();
+        document.getElementById('liveCount').textContent = json.count;
+        document.getElementById('liveR').textContent = json.correlation_r === null ? 'N/A' : json.correlation_r;
+        chart.data.datasets[0].data = json.points.map(p => ({ x: p.ai_freq, y: p.se_mean }));
+        chart.update();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    document.getElementById('surveyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+        alert('먼저 APPS_SCRIPT_URL 변수에 Google Apps Script 배포 주소를 넣어주세요.');
+        return;
+      }
+
+      const btn = document.getElementById('submitBtn');
+      const status = document.getElementById('statusMsg');
+      btn.disabled = true;
+      status.textContent = 'Saving response...';
+
+      const payload = {
+        age_group: document.getElementById('age_group').value,
+        ai_freq: Number(document.getElementById('ai_freq').value),
+        se_1: Number(document.getElementById('se_1').value),
+        se_2: Number(document.getElementById('se_2').value),
+        se_3: Number(document.getElementById('se_3').value),
+        se_4: Number(document.getElementById('se_4').value)
+      };
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors', // GitHub Pages CORS 우회
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        status.textContent = 'Thank you! Your response was recorded and the chart has updated.';
+        setTimeout(loadLiveData, 800);
+      } catch (err) {
+        status.textContent = 'Error saving response. Please try again.';
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    loadLiveData();
+  </script>
+</body>
+</html>
