@@ -7,82 +7,334 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg: #fafafa;
+      --bg: #f8fafc;
       --card: #ffffff;
-      --text: #18181b;
-      --muted: #52525b;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
       --accent: #2563eb;
-      --border: #e4e4e7;
+      --accent-dark: #4f46e5;
+      --border: #e2e8f0;
+      --live: #22c55e;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       color: var(--text);
-      line-height: 1.6;
-      padding: 36px 20px 80px;
+      line-height: 1.65;
+      padding: 40px 20px 88px;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.08), transparent),
+        radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+      background-size: 100% 100%, 24px 24px;
     }
+
     .container { max-width: 780px; margin: 0 auto; }
-    .back-link { display: inline-block; margin-bottom: 18px; color: var(--accent); text-decoration: none; font-size: 0.92rem; }
-    h1 { font-size: 1.9rem; margin-bottom: 6px; }
-    .subtitle { color: var(--muted); font-size: 0.98rem; margin-bottom: 24px; }
+
+    /* Top Nav */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-link:hover { text-decoration: underline; }
+
+    /* Header */
+    header { margin-bottom: 28px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(37, 99, 235, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .live-dot {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      flex-shrink: 0;
+    }
+
+    .live-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2px solid var(--live);
+      opacity: 0;
+      animation: pulse 2s ease-out infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.7); opacity: 0.8; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
+      border-radius: 14px;
+      padding: 24px;
       margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
-    h2 { font-size: 1.2rem; margin-bottom: 14px; }
-    .field { margin-bottom: 16px; }
-    label { display: block; font-weight: 500; margin-bottom: 6px; font-size: 0.95rem; }
+
+    .card-featured { border-top: 3px solid var(--accent); }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+
+    /* Form */
+    .field { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .score-pill {
+      display: inline-block;
+      min-width: 22px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
     select, input[type="range"] { width: 100%; }
+
     select {
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: #fff;
+      font-size: 0.94rem;
+      color: var(--text);
     }
-    .scale-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-    .consent { display: flex; gap: 8px; align-items: flex-start; font-size: 0.88rem; color: var(--muted); margin: 16px 0; }
-    button {
-      background: var(--accent);
+
+    input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--subtle);
+      margin-top: 3px;
+    }
+
+    .consent {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 18px 0;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .consent input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--accent);
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #fff;
       border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
+      padding: 11px 20px;
+      border-radius: 9px;
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
     }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      min-height: 1.2em;
+    }
+
+    /* Dataset Toggle Checkboxes */
+    .dataset-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 0;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .toggle-chip input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .toggle-chip.active-live {
+      background: rgba(37, 99, 235, 0.08);
+      border-color: rgba(37, 99, 235, 0.4);
+      color: #1d4ed8;
+    }
+
+    .toggle-chip.active-jei {
+      background: rgba(100, 116, 139, 0.12);
+      border-color: rgba(100, 116, 139, 0.45);
+      color: #334155;
+    }
+
+    /* Stats */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
+
     .stat-box {
-      background: #f4f4f5;
+      background: #f8fafc;
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
       text-align: center;
     }
-    .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
-    .stat-label { font-size: 0.82rem; color: var(--muted); }
-    .status-msg { margin-top: 10px; font-size: 0.9rem; }
+
+    .stat-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 0.83rem;
+      color: var(--subtle);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--subtle);
+      font-size: 0.84rem;
+      margin-top: 48px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot::after { animation: none; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <a class="back-link" href="../index.html">&larr; Back to Portfolio</a>
-    <h1>Live AI &amp; Self-Esteem Survey</h1>
-    <p class="subtitle">
-      An interactive follow-up to the published JEI study (<em>n</em> = 121 adults).
-      Responses are completely anonymous and update the live scatter plot below.
-    </p>
+    <nav class="top-nav">
+      <a class="nav-link" href="../index.html">&larr; Back to Portfolio</a>
+      <a class="nav-link" href="#results">Jump to Live Results &darr;</a>
+    </nav>
 
-    <div class="card">
+    <header>
+      <span class="eyebrow">
+        <span class="live-dot" aria-hidden="true"></span>
+        Interactive Follow-Up · JEI Article 25-237
+      </span>
+      <h1>Live AI &amp; Self-Esteem Survey</h1>
+      <p class="subtitle">
+        An anonymous follow-up to the published JEI study (<em>n</em> = 121 adults).
+        Submit your response (~1 min) or scroll straight to explore the live results and comparison below.
+      </p>
+    </header>
+
+    <section class="card card-featured">
       <h2>1. Take the Survey (~1 min)</h2>
       <form id="surveyForm">
         <div class="field">
@@ -98,58 +350,116 @@
         </div>
 
         <div class="field">
-          <label for="ai_freq">How frequently do you use Generative AI tools? (<span id="ai_freq_val">3</span> / 5)</label>
+          <label for="ai_freq">
+            How frequently do you use Generative AI tools?
+            (<span class="score-pill" id="ai_freq_val">3</span> / 5)
+          </label>
           <input type="range" id="ai_freq" min="1" max="5" step="1" value="3" />
-          <div class="scale-labels"><span>1 (Never)</span><span>3 (Weekly)</span><span>5 (Multiple times daily)</span></div>
+          <div class="scale-labels">
+            <span>1 (Never)</span>
+            <span>3 (Weekly)</span>
+            <span>5 (Multiple times daily)</span>
+          </div>
         </div>
 
         <!-- 아래 4개 문항을 JEI 논문에서 사용한 수행 자존감(Performance Self-Esteem) 척도 문항으로 교체하세요 -->
         <div class="field">
-          <label for="se_1">I feel confident about my abilities. (<span id="se_1_val">3</span> / 5)</label>
+          <label for="se_1">
+            I feel confident about my abilities.
+            (<span class="score-pill" id="se_1_val">3</span> / 5)
+          </label>
           <input type="range" id="se_1" min="1" max="5" step="1" value="3" />
         </div>
         <div class="field">
-          <label for="se_2">I feel frustrated or rattled about my performance. (<span id="se_2_val">3</span> / 5)</label>
+          <label for="se_2">
+            I feel frustrated or rattled about my performance.
+            (<span class="score-pill" id="se_2_val">3</span> / 5)
+          </label>
           <input type="range" id="se_2" min="1" max="5" step="1" value="3" />
         </div>
         <div class="field">
-          <label for="se_3">I feel that I have trouble understanding things that I read. (<span id="se_3_val">3</span> / 5)</label>
+          <label for="se_3">
+            I feel that I have trouble understanding things that I read.
+            (<span class="score-pill" id="se_3_val">3</span> / 5)
+          </label>
           <input type="range" id="se_3" min="1" max="5" step="1" value="3" />
         </div>
         <div class="field">
-          <label for="se_4">I feel as smart as others. (<span id="se_4_val">3</span> / 5)</label>
+          <label for="se_4">
+            I feel as smart as others.
+            (<span class="score-pill" id="se_4_val">3</span> / 5)
+          </label>
           <input type="range" id="se_4" min="1" max="5" step="1" value="3" />
         </div>
 
         <label class="consent">
           <input type="checkbox" id="consent" required />
-          <span>I understand this survey is anonymous, voluntary, and separate from the original published JEI dataset.</span>
+          <span>I understand this survey is anonymous, voluntary, and kept separate from the original published JEI dataset.</span>
         </label>
 
-        <button type="submit" id="submitBtn">Submit &amp; Update Live Data</button>
+        <button type="submit" class="submit-btn" id="submitBtn">Submit &amp; Update Live Data</button>
         <p class="status-msg" id="statusMsg"></p>
       </form>
-    </div>
+    </section>
 
-    <div class="card">
-      <h2>2. Live Results (Separate from Original JEI n=121 Study)</h2>
+    <section id="results" class="card">
+      <h2>2. Live Results &amp; JEI Comparison</h2>
+
+      <div class="dataset-toggles" aria-label="Toggle datasets">
+        <label class="toggle-chip active-live" id="chipLive">
+          <input type="checkbox" id="toggleLive" checked />
+          Live Web Responses
+        </label>
+        <label class="toggle-chip" id="chipJei">
+          <input type="checkbox" id="toggleJei" />
+          Original JEI Study (n = 121)
+        </label>
+      </div>
+
       <div class="stats-grid">
         <div class="stat-box">
-          <div class="stat-value" id="liveCount">0</div>
-          <div class="stat-label">Live Responses (n)</div>
+          <div class="stat-value" id="statCount">0</div>
+          <div class="stat-label" id="statCountLabel">Live Responses (n)</div>
         </div>
         <div class="stat-box">
-          <div class="stat-value" id="liveR">N/A</div>
-          <div class="stat-label">Pearson Correlation (r)</div>
+          <div class="stat-value" id="statR">N/A</div>
+          <div class="stat-label" id="statRLabel">Live Pearson r</div>
         </div>
       </div>
-      <canvas id="scatterChart" height="220"></canvas>
-    </div>
+
+      <div class="chart-wrap">
+        <canvas id="scatterChart" height="220"></canvas>
+      </div>
+      <p class="note" id="viewNote">
+        Showing live web survey responses only.
+      </p>
+    </section>
+
+    <footer>
+      © 2026–2027 Jayden Kim · Built with GitHub Pages
+    </footer>
   </div>
 
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzGMhb78HIOkVSZ_KAW2GaXkQFMZupzaHGBWejSlxUxGbKTcXFOjDZmiN_91AFDgYNj0w/exec';
 
+    // ------------------------------------------------------------------
+    // Original JEI Article 25-237 (n = 121) anonymized points
+    // 실제 논문 CSV에서 추출한 { x: ai_freq, y: se_mean } 배열을 여기에 넣으세요.
+    // ------------------------------------------------------------------
+    const JEI_POINTS = [];
+    const JEI_PUBLISHED_N = 121;
+    const JEI_SUMMARY_TEXT = 'No significant direct correlation found in the published study (n = 121).';
+
+    let livePoints = [];
+
+    // Toggle elements
+    const toggleLive = document.getElementById('toggleLive');
+    const toggleJei = document.getElementById('toggleJei');
+    const chipLive = document.getElementById('chipLive');
+    const chipJei = document.getElementById('chipJei');
+
+    // Slider labels
     const sliderIds = ['ai_freq', 'se_1', 'se_2', 'se_3', 'se_4'];
     sliderIds.forEach(id => {
       const el = document.getElementById(id);
@@ -157,48 +467,164 @@
       el.addEventListener('input', () => { out.textContent = el.value; });
     });
 
+    // Chart init: fixed dataset indices (0: Live Web, 1: Original JEI) + animation disabled
     const ctx = document.getElementById('scatterChart').getContext('2d');
     const chart = new Chart(ctx, {
       type: 'scatter',
       data: {
-        datasets: [{
-          label: 'Live Web Responses',
-          data: [],
-          backgroundColor: 'rgba(37, 99, 235, 0.65)',
-          pointRadius: 6
-        }]
+        datasets: [
+          {
+            label: 'Live Web (n=0)',
+            data: [],
+            backgroundColor: 'rgba(37, 99, 235, 0.85)',
+            pointRadius: 6,
+            hidden: false
+          },
+          {
+            label: `Original JEI (n=${JEI_POINTS.length > 0 ? JEI_POINTS.length : JEI_PUBLISHED_N})`,
+            data: JEI_POINTS,
+            backgroundColor: 'rgba(100, 116, 139, 0.48)',
+            pointRadius: 5,
+            hidden: true
+          }
+        ]
       },
       options: {
+        responsive: true,
+        animation: false,
         scales: {
-          x: { title: { display: true, text: 'AI Usage Frequency (1–5)' }, min: 0.5, max: 5.5 },
-          y: { title: { display: true, text: 'Performance Self-Esteem Mean (1–5)' }, min: 0.5, max: 5.5 }
+          x: {
+            title: { display: true, text: 'AI Usage Frequency (1–5)' },
+            min: 0.5,
+            max: 5.5,
+            ticks: { stepSize: 1 }
+          },
+          y: {
+            title: { display: true, text: 'Performance Self-Esteem Mean (1–5)' },
+            min: 0.5,
+            max: 5.5,
+            ticks: { stepSize: 1 }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            onClick: () => {},
+            labels: {
+              generateLabels(chartInstance) {
+                const defaults = Chart.defaults.plugins.legend.labels.generateLabels(chartInstance);
+                return defaults
+                  .filter(item => item.datasetIndex === 0 ? toggleLive.checked : toggleJei.checked)
+                  .map(item => ({
+                    ...item,
+                    hidden: false // 취소선 완전 제거
+                  }));
+              }
+            }
+          }
         }
       }
     });
 
-    async function loadLiveData() {
-      if (APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
-        document.getElementById('statusMsg').textContent = 'Demo mode: add your Apps Script URL to enable live saving.';
-        return;
+    function calcPearsonR(points) {
+      if (points.length < 3) return null;
+      const n = points.length;
+      const mx = points.reduce((s, p) => s + p.x, 0) / n;
+      const my = points.reduce((s, p) => s + p.y, 0) / n;
+      let num = 0, dx2 = 0, dy2 = 0;
+      for (const p of points) {
+        const dx = p.x - mx;
+        const dy = p.y - my;
+        num += dx * dy;
+        dx2 += dx * dx;
+        dy2 += dy * dy;
       }
+      const den = Math.sqrt(dx2 * dy2);
+      return den === 0 ? '0.000' : (num / den).toFixed(3);
+    }
+
+    function renderResults() {
+      const showLive = toggleLive.checked;
+      const showJei = toggleJei.checked;
+
+      chipLive.classList.toggle('active-live', showLive);
+      chipJei.classList.toggle('active-jei', showJei);
+
+      const countEl = document.getElementById('statCount');
+      const countLabelEl = document.getElementById('statCountLabel');
+      const rEl = document.getElementById('statR');
+      const rLabelEl = document.getElementById('statRLabel');
+      const noteEl = document.getElementById('viewNote');
+
+      const hasJeiPoints = JEI_POINTS.length > 0;
+      const totalJei = hasJeiPoints ? JEI_POINTS.length : JEI_PUBLISHED_N;
+
+      // Update visibility and labels without recreating datasets
+      chart.data.datasets[0].label = `Live Web (n=${livePoints.length})`;
+      chart.data.datasets[0].hidden = !showLive;
+
+      chart.data.datasets[1].label = `Original JEI (n=${totalJei})`;
+      chart.data.datasets[1].hidden = !(showJei && hasJeiPoints);
+
+      if (showLive && showJei) {
+        countEl.textContent = `${livePoints.length} / ${totalJei}`;
+        countLabelEl.textContent = 'Live / Original JEI (n)';
+        if (hasJeiPoints) {
+          rEl.textContent = `${calcPearsonR(livePoints) ?? 'N/A'} / ${calcPearsonR(JEI_POINTS) ?? 'N/A'}`;
+          rLabelEl.textContent = 'Live r / JEI r';
+          noteEl.textContent = 'Blue: Live web responses · Gray: Original JEI baseline (kept separate for comparison).';
+        } else {
+          rEl.textContent = calcPearsonR(livePoints) ?? 'N/A';
+          rLabelEl.textContent = 'Live Pearson r (JEI: n.s.)';
+          noteEl.textContent = 'Blue: Live web responses. Original JEI baseline (n = 121, n.s.) points are not yet embedded in JEI_POINTS.';
+        }
+      } else if (showLive) {
+        countEl.textContent = livePoints.length;
+        countLabelEl.textContent = 'Live Responses (n)';
+        rEl.textContent = calcPearsonR(livePoints) ?? 'N/A';
+        rLabelEl.textContent = 'Live Pearson r';
+        noteEl.textContent = 'Showing live web survey responses only.';
+      } else if (showJei) {
+        countEl.textContent = totalJei;
+        countLabelEl.textContent = 'Original JEI Sample (n)';
+        rEl.textContent = hasJeiPoints ? (calcPearsonR(JEI_POINTS) ?? 'N/A') : 'n.s.';
+        rLabelEl.textContent = 'JEI Pearson r';
+        noteEl.textContent = hasJeiPoints
+          ? 'Showing published JEI Article 25-237 baseline dataset only.'
+          : `${JEI_SUMMARY_TEXT} Individual plot points can be added to JEI_POINTS.`;
+      } else {
+        countEl.textContent = '0';
+        countLabelEl.textContent = 'Select at least one dataset';
+        rEl.textContent = '-';
+        rLabelEl.textContent = 'Pearson r';
+        noteEl.textContent = 'Check one or both boxes above to display data.';
+      }
+
+      chart.update('none');
+    }
+
+    // Toggling checkboxes only updates visibility without fetching data again
+    toggleLive.addEventListener('change', renderResults);
+    toggleJei.addEventListener('change', renderResults);
+
+    // Fetch live data only on initial load and after survey submission
+    async function loadLiveData() {
       try {
         const res = await fetch(APPS_SCRIPT_URL);
         const json = await res.json();
-        document.getElementById('liveCount').textContent = json.count;
-        document.getElementById('liveR').textContent = json.correlation_r === null ? 'N/A' : json.correlation_r;
-        chart.data.datasets[0].data = json.points.map(p => ({ x: p.ai_freq, y: p.se_mean }));
-        chart.update();
+        livePoints = Array.isArray(json.points)
+          ? json.points.map(p => ({ x: Number(p.ai_freq), y: Number(p.se_mean) }))
+          : [];
+        chart.data.datasets[0].data = livePoints;
+        renderResults();
       } catch (err) {
         console.error(err);
+        renderResults();
       }
     }
 
     document.getElementById('surveyForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
-        alert('먼저 APPS_SCRIPT_URL 변수에 Google Apps Script 배포 주소를 넣어주세요.');
-        return;
-      }
 
       const btn = document.getElementById('submitBtn');
       const status = document.getElementById('statusMsg');
@@ -217,11 +643,11 @@
       try {
         await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
-          mode: 'no-cors', // GitHub Pages CORS 우회
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        status.textContent = 'Thank you! Your response was recorded and the chart has updated.';
+        status.textContent = 'Thank you! Your response was submitted. Updating live results...';
         setTimeout(loadLiveData, 800);
       } catch (err) {
         status.textContent = 'Error saving response. Please try again.';
@@ -231,6 +657,7 @@
       }
     });
 
+    renderResults();
     loadLiveData();
   </script>
 </body>
