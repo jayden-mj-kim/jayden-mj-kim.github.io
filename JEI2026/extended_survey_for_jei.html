@@ -168,9 +168,17 @@
     .scale-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--subtle);
       margin-top: 3px;
+    }
+
+    .item-group-note {
+      font-size: 0.84rem;
+      color: var(--subtle);
+      margin: 6px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
     }
 
     .consent {
@@ -329,7 +337,7 @@
       </span>
       <h1>Live AI &amp; Self-Esteem Survey</h1>
       <p class="subtitle">
-        An anonymous follow-up to the published JEI study (<em>n</em> = 121 adults).
+        An anonymous follow-up matching the original JEI study methodology (<em>n</em> = 121 adults).
         Submit your response (~1 min) or scroll straight to explore the live results and comparison below.
       </p>
     </header>
@@ -350,46 +358,80 @@
         </div>
 
         <div class="field">
-          <label for="ai_freq">
-            How frequently do you use Generative AI tools?
-            (<span class="score-pill" id="ai_freq_val">3</span> / 5)
-          </label>
-          <input type="range" id="ai_freq" min="1" max="5" step="1" value="3" />
-          <div class="scale-labels">
-            <span>1 (Never)</span>
-            <span>3 (Weekly)</span>
-            <span>5 (Multiple times daily)</span>
-          </div>
+          <label for="ai_freq">How often do you use AI (e.g., ChatGPT, Gemini, Claude, DeepSeek, etc.)?</label>
+          <select id="ai_freq" required>
+            <option value="">Select frequency (1–8)...</option>
+            <option value="1">1 — 1–2 times a week</option>
+            <option value="2">2 — 3–4 times a week</option>
+            <option value="3">3 — 5–6 times a week</option>
+            <option value="4">4 — Once daily</option>
+            <option value="5">5 — 2–5 times daily</option>
+            <option value="6">6 — 6–9 times daily</option>
+            <option value="7">7 — 10–13 times daily</option>
+            <option value="8">8 — Hourly or more</option>
+          </select>
         </div>
 
-        <!-- 아래 4개 문항을 JEI 논문에서 사용한 수행 자존감(Performance Self-Esteem) 척도 문항으로 교체하세요 -->
+        <p class="item-group-note">
+          Performance Self-Esteem Items (1 = Strongly Disagree, 5 = Strongly Agree).
+          Items 2, 5, 6, and 7 are reverse-coded automatically when computing the mean score.
+        </p>
+
         <div class="field">
           <label for="se_1">
-            I feel confident about my abilities.
+            1. I feel confident about my abilities.
             (<span class="score-pill" id="se_1_val">3</span> / 5)
           </label>
           <input type="range" id="se_1" min="1" max="5" step="1" value="3" />
+          <div class="scale-labels"><span>1 (Strongly Disagree)</span><span>3 (Neutral)</span><span>5 (Strongly Agree)</span></div>
         </div>
+
         <div class="field">
           <label for="se_2">
-            I feel frustrated or rattled about my performance.
+            2. I feel frustrated or rattled about my performance.
             (<span class="score-pill" id="se_2_val">3</span> / 5)
           </label>
           <input type="range" id="se_2" min="1" max="5" step="1" value="3" />
         </div>
+
         <div class="field">
           <label for="se_3">
-            I feel that I have trouble understanding things that I read.
+            3. I feel as smart as others.
             (<span class="score-pill" id="se_3_val">3</span> / 5)
           </label>
           <input type="range" id="se_3" min="1" max="5" step="1" value="3" />
         </div>
+
         <div class="field">
           <label for="se_4">
-            I feel as smart as others.
+            4. I feel confident that I understand things.
             (<span class="score-pill" id="se_4_val">3</span> / 5)
           </label>
           <input type="range" id="se_4" min="1" max="5" step="1" value="3" />
+        </div>
+
+        <div class="field">
+          <label for="se_5">
+            5. I feel that I have less scholastic ability right now than others.
+            (<span class="score-pill" id="se_5_val">3</span> / 5)
+          </label>
+          <input type="range" id="se_5" min="1" max="5" step="1" value="3" />
+        </div>
+
+        <div class="field">
+          <label for="se_6">
+            6. I feel like I'm not doing well.
+            (<span class="score-pill" id="se_6_val">3</span> / 5)
+          </label>
+          <input type="range" id="se_6" min="1" max="5" step="1" value="3" />
+        </div>
+
+        <div class="field">
+          <label for="se_7">
+            7. I am worried about looking foolish.
+            (<span class="score-pill" id="se_7_val">3</span> / 5)
+          </label>
+          <input type="range" id="se_7" min="1" max="5" step="1" value="3" />
         </div>
 
         <label class="consent">
@@ -443,13 +485,30 @@
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzGMhb78HIOkVSZ_KAW2GaXkQFMZupzaHGBWejSlxUxGbKTcXFOjDZmiN_91AFDgYNj0w/exec';
 
-    // ------------------------------------------------------------------
-    // Original JEI Article 25-237 (n = 121) anonymized points
-    // 실제 논문 CSV에서 추출한 { x: ai_freq, y: se_mean } 배열을 여기에 넣으세요.
-    // ------------------------------------------------------------------
-    const JEI_POINTS = [];
-    const JEI_PUBLISHED_N = 121;
-    const JEI_SUMMARY_TEXT = 'No significant direct correlation found in the published study (n = 121).';
+    // Anonymized baseline points from JEI Article 25-237 (n = 121; Rows 41, 42, 164 excluded; items 2, 5, 6, 7 reverse-coded)
+    const JEI_POINTS = [
+      { x: 5, y: 3.14 }, { x: 5, y: 3.29 }, { x: 7, y: 3.43 }, { x: 6, y: 3.43 }, { x: 1, y: 3.57 }, { x: 8, y: 3.29 },
+      { x: 1, y: 2.57 }, { x: 2, y: 4.14 }, { x: 3, y: 4.29 }, { x: 5, y: 3.00 }, { x: 1, y: 4.00 }, { x: 6, y: 4.14 },
+      { x: 5, y: 4.00 }, { x: 3, y: 5.00 }, { x: 5, y: 2.57 }, { x: 5, y: 4.71 }, { x: 6, y: 4.43 }, { x: 3, y: 3.71 },
+      { x: 5, y: 3.43 }, { x: 6, y: 4.14 }, { x: 5, y: 3.71 }, { x: 8, y: 3.57 }, { x: 6, y: 3.57 }, { x: 8, y: 4.43 },
+      { x: 7, y: 4.14 }, { x: 1, y: 3.86 }, { x: 2, y: 2.57 }, { x: 2, y: 3.86 }, { x: 8, y: 4.00 }, { x: 5, y: 3.57 },
+      { x: 1, y: 4.14 }, { x: 3, y: 4.57 }, { x: 5, y: 3.86 }, { x: 2, y: 5.00 }, { x: 2, y: 3.43 }, { x: 4, y: 3.00 },
+      { x: 3, y: 2.00 }, { x: 5, y: 3.86 }, { x: 5, y: 4.14 }, { x: 5, y: 4.57 }, { x: 7, y: 2.14 }, { x: 1, y: 3.86 },
+      { x: 2, y: 4.29 }, { x: 8, y: 4.43 }, { x: 8, y: 4.43 }, { x: 6, y: 2.71 }, { x: 4, y: 4.14 }, { x: 4, y: 3.14 },
+      { x: 3, y: 3.00 }, { x: 2, y: 4.43 }, { x: 6, y: 4.43 }, { x: 2, y: 3.43 }, { x: 5, y: 3.71 }, { x: 4, y: 4.43 },
+      { x: 1, y: 2.71 }, { x: 6, y: 4.00 }, { x: 5, y: 4.71 }, { x: 5, y: 3.00 }, { x: 5, y: 4.14 }, { x: 5, y: 4.00 },
+      { x: 2, y: 4.43 }, { x: 5, y: 3.71 }, { x: 5, y: 4.29 }, { x: 5, y: 3.43 }, { x: 4, y: 4.43 }, { x: 2, y: 3.57 },
+      { x: 1, y: 5.00 }, { x: 1, y: 3.43 }, { x: 5, y: 3.14 }, { x: 2, y: 3.71 }, { x: 2, y: 3.86 }, { x: 1, y: 4.43 },
+      { x: 3, y: 4.29 }, { x: 3, y: 3.43 }, { x: 4, y: 4.14 }, { x: 3, y: 4.14 }, { x: 3, y: 2.14 }, { x: 1, y: 3.71 },
+      { x: 8, y: 3.00 }, { x: 1, y: 4.86 }, { x: 3, y: 4.14 }, { x: 5, y: 4.14 }, { x: 3, y: 3.29 }, { x: 1, y: 4.57 },
+      { x: 5, y: 3.86 }, { x: 2, y: 3.57 }, { x: 2, y: 3.57 }, { x: 5, y: 3.86 }, { x: 3, y: 4.43 }, { x: 7, y: 3.71 },
+      { x: 2, y: 4.43 }, { x: 4, y: 5.00 }, { x: 6, y: 3.86 }, { x: 4, y: 3.86 }, { x: 4, y: 3.86 }, { x: 5, y: 1.86 },
+      { x: 7, y: 2.86 }, { x: 5, y: 4.00 }, { x: 1, y: 4.71 }, { x: 5, y: 5.00 }, { x: 5, y: 2.86 }, { x: 7, y: 5.00 },
+      { x: 7, y: 4.29 }, { x: 5, y: 2.71 }, { x: 2, y: 4.29 }, { x: 1, y: 3.71 }, { x: 5, y: 2.86 }, { x: 8, y: 5.00 },
+      { x: 8, y: 3.29 }, { x: 5, y: 4.71 }, { x: 2, y: 3.57 }, { x: 7, y: 4.71 }, { x: 4, y: 3.43 }, { x: 5, y: 3.29 },
+      { x: 3, y: 4.43 }, { x: 5, y: 4.86 }, { x: 3, y: 4.43 }, { x: 5, y: 4.43 }, { x: 6, y: 4.57 }, { x: 5, y: 4.00 },
+      { x: 2, y: 4.14 }
+    ];
 
     let livePoints = [];
 
@@ -460,7 +519,7 @@
     const chipJei = document.getElementById('chipJei');
 
     // Slider labels
-    const sliderIds = ['ai_freq', 'se_1', 'se_2', 'se_3', 'se_4'];
+    const sliderIds = ['se_1', 'se_2', 'se_3', 'se_4', 'se_5', 'se_6', 'se_7'];
     sliderIds.forEach(id => {
       const el = document.getElementById(id);
       const out = document.getElementById(id + '_val');
@@ -481,7 +540,7 @@
             hidden: false
           },
           {
-            label: `Original JEI (n=${JEI_POINTS.length > 0 ? JEI_POINTS.length : JEI_PUBLISHED_N})`,
+            label: `Original JEI (n=${JEI_POINTS.length})`,
             data: JEI_POINTS,
             backgroundColor: 'rgba(100, 116, 139, 0.48)',
             pointRadius: 5,
@@ -494,9 +553,9 @@
         animation: false,
         scales: {
           x: {
-            title: { display: true, text: 'AI Usage Frequency (1–5)' },
+            title: { display: true, text: 'AI Usage Frequency (1–8)' },
             min: 0.5,
-            max: 5.5,
+            max: 8.5,
             ticks: { stepSize: 1 }
           },
           y: {
@@ -517,7 +576,7 @@
                   .filter(item => item.datasetIndex === 0 ? toggleLive.checked : toggleJei.checked)
                   .map(item => ({
                     ...item,
-                    hidden: false // 취소선 완전 제거
+                    hidden: false // 취소선 제거
                   }));
               }
             }
@@ -556,28 +615,18 @@
       const rLabelEl = document.getElementById('statRLabel');
       const noteEl = document.getElementById('viewNote');
 
-      const hasJeiPoints = JEI_POINTS.length > 0;
-      const totalJei = hasJeiPoints ? JEI_POINTS.length : JEI_PUBLISHED_N;
-
-      // Update visibility and labels without recreating datasets
       chart.data.datasets[0].label = `Live Web (n=${livePoints.length})`;
       chart.data.datasets[0].hidden = !showLive;
 
-      chart.data.datasets[1].label = `Original JEI (n=${totalJei})`;
-      chart.data.datasets[1].hidden = !(showJei && hasJeiPoints);
+      chart.data.datasets[1].label = `Original JEI (n=${JEI_POINTS.length})`;
+      chart.data.datasets[1].hidden = !showJei;
 
       if (showLive && showJei) {
-        countEl.textContent = `${livePoints.length} / ${totalJei}`;
+        countEl.textContent = `${livePoints.length} / ${JEI_POINTS.length}`;
         countLabelEl.textContent = 'Live / Original JEI (n)';
-        if (hasJeiPoints) {
-          rEl.textContent = `${calcPearsonR(livePoints) ?? 'N/A'} / ${calcPearsonR(JEI_POINTS) ?? 'N/A'}`;
-          rLabelEl.textContent = 'Live r / JEI r';
-          noteEl.textContent = 'Blue: Live web responses · Gray: Original JEI baseline (kept separate for comparison).';
-        } else {
-          rEl.textContent = calcPearsonR(livePoints) ?? 'N/A';
-          rLabelEl.textContent = 'Live Pearson r (JEI: n.s.)';
-          noteEl.textContent = 'Blue: Live web responses. Original JEI baseline (n = 121, n.s.) points are not yet embedded in JEI_POINTS.';
-        }
+        rEl.textContent = `${calcPearsonR(livePoints) ?? 'N/A'} / ${calcPearsonR(JEI_POINTS) ?? 'N/A'}`;
+        rLabelEl.textContent = 'Live r / JEI r';
+        noteEl.textContent = 'Blue: Live web responses · Gray: Original JEI baseline (n = 121, r = -0.039, p = 0.675). Kept separate for comparison.';
       } else if (showLive) {
         countEl.textContent = livePoints.length;
         countLabelEl.textContent = 'Live Responses (n)';
@@ -585,13 +634,11 @@
         rLabelEl.textContent = 'Live Pearson r';
         noteEl.textContent = 'Showing live web survey responses only.';
       } else if (showJei) {
-        countEl.textContent = totalJei;
+        countEl.textContent = JEI_POINTS.length;
         countLabelEl.textContent = 'Original JEI Sample (n)';
-        rEl.textContent = hasJeiPoints ? (calcPearsonR(JEI_POINTS) ?? 'N/A') : 'n.s.';
+        rEl.textContent = calcPearsonR(JEI_POINTS) ?? 'N/A';
         rLabelEl.textContent = 'JEI Pearson r';
-        noteEl.textContent = hasJeiPoints
-          ? 'Showing published JEI Article 25-237 baseline dataset only.'
-          : `${JEI_SUMMARY_TEXT} Individual plot points can be added to JEI_POINTS.`;
+        noteEl.textContent = 'Showing published JEI Article 25-237 baseline dataset (n = 121; items 2, 5, 6, 7 reverse-coded; r = -0.039, p = 0.675).';
       } else {
         countEl.textContent = '0';
         countLabelEl.textContent = 'Select at least one dataset';
@@ -631,13 +678,30 @@
       btn.disabled = true;
       status.textContent = 'Saving response...';
 
+      const seRaw = sliderIds.map(id => Number(document.getElementById(id).value));
+      // Reverse-code items 2, 5, 6, 7 (indices 1, 4, 5, 6)
+      const seScored = [
+        seRaw[0],
+        6 - seRaw[1],
+        seRaw[2],
+        seRaw[3],
+        6 - seRaw[4],
+        6 - seRaw[5],
+        6 - seRaw[6]
+      ];
+      const seMean = Number((seScored.reduce((a, b) => a + b, 0) / seScored.length).toFixed(2));
+
       const payload = {
         age_group: document.getElementById('age_group').value,
         ai_freq: Number(document.getElementById('ai_freq').value),
-        se_1: Number(document.getElementById('se_1').value),
-        se_2: Number(document.getElementById('se_2').value),
-        se_3: Number(document.getElementById('se_3').value),
-        se_4: Number(document.getElementById('se_4').value)
+        se_1: seRaw[0],
+        se_2: seRaw[1],
+        se_3: seRaw[2],
+        se_4: seRaw[3],
+        se_5: seRaw[4],
+        se_6: seRaw[5],
+        se_7: seRaw[6],
+        se_mean: seMean
       };
 
       try {
