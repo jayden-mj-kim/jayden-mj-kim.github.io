@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayden Kim — Research &amp; Creative Portfolio</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --accent: #2563eb;
+      --border: #e4e4e7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px 80px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header { margin-bottom: 48px; }
+    h1 { font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 16px; }
+    .bio { font-size: 1rem; margin-bottom: 20px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn:hover { opacity: 0.88; }
+    section { margin-bottom: 44px; }
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 4px; }
+    .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+    .card ul { padding-left: 18px; margin-bottom: 14px; font-size: 0.96rem; }
+    .card li { margin-bottom: 6px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Jayden Kim</h1>
+      <p class="subtitle">Student Researcher · Developer · Musician</p>
+      <p class="bio">
+        High school junior at Seoul International School exploring <strong>Human-AI Interaction</strong>—how
+        conversational AI shapes human cognition, bias, and creativity. Bridging computer science, cognitive
+        science, and the arts.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="#research">View Research</a>
+        <a class="btn" href="https://github.com/jayden-mj-kim" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <section id="research">
+      <h2>Published &amp; Ongoing Research</h2>
+
+      <div class="card">
+        <span class="badge">Published · JEI</span>
+        <h3>Generative AI Usage &amp; Human Self-Esteem</h3>
+        <p class="meta">First-Author Research Paper · Journal of Emerging Investigators (Article 25-237)</p>
+        <ul>
+          <li>Surveyed 121 adults to investigate the relationship between generative AI usage frequency and performance-related self-esteem.</li>
+          <li>Found no significant direct correlation between general usage frequency and performance self-esteem, motivating follow-up work on specific Human-AI collaboration contexts.</li>
+        </ul>
+        <div class="links">
+          <a class="btn btn-primary" href="https://emerginginvestigators.org/articles/25-237" target="_blank" rel="noopener noreferrer">Read Published Article</a>
+          <a class="btn" href="https://emerginginvestigators.org/articles/25-237/pdf" target="_blank" rel="noopener noreferrer">Download PDF</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge">KSEF 2027 International</span>
+        <h3>Memory-Based vs. Memoryless LLM Systems</h3>
+        <p class="meta">Investigation on Differences Between Memory-Based and Memoryless LLM Systems</p>
+        <ul>
+          <li>Analyzed <strong>7,800 responses</strong> across three open-weight models (<code>qwen3:8b</code>, <code>llama3.1:8b</code>, <code>gemma3:12b</code>) with simulated Democratic/Republican opinion histories up to <em>k</em> = 300 statements.</li>
+          <li>Evaluated political drift using four LLM judges (31,200 ratings on a −10 to +10 scale) and two embedding models (<code>qwen3-embedding:0.6b</code>, <code>bge-m3</code>).</li>
+          <li>Found modest, model-dependent shifts rising primarily up to <em>k</em> = 100 and weaker effects on transfer topics than overlapped topics, motivating selective memory controls.</li>
+        </ul>
+        <div class="links">
+          <!-- KSEF 심사(1월 2~3일) 이후 논문 PDF나 Zenodo/GitHub 코드 저장소 링크를 여기에 연결하세요 -->
+          <span class="btn" style="color: var(--muted); cursor: default;">Paper &amp; Code — Coming After KSEF 2027</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="creative">
+      <h2>Creative &amp; Applied Projects</h2>
+      <div class="card">
+        <h3>Human Timing vs. Machine Precision</h3>
+        <p class="meta">Audio-Visual Exploration of Rhythm &amp; Perception · In Progress</p>
+        <p style="font-size: 0.96rem;">
+          A short mixed-media demo contrasting quantized/algorithmic drum programming with live human drumming
+          in Logic Pro, paired with original visual artwork exploring how humans perceive precision versus groove.
+        </p>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>Beyond the Lab</h2>
+      <div class="grid">
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Coding &amp; Problem Solving</h3>
+          <p class="meta" style="margin-bottom: 0;">USACO Bronze · Python &amp; Data Analysis</p>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Teaching &amp; Service</h3>
+          <p class="meta" style="margin-bottom: 0;">Free Writing Workshop for younger students · Community music performances</p>
+        </div>
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Arts &amp; Music</h3>
+          <p class="meta" style="margin-bottom: 0;">Drums (3 yrs) · Visual Art (3 yrs) · Stanford Summer Logic Pro Workshop</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026–2027 Jayden Kim · Built with GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
