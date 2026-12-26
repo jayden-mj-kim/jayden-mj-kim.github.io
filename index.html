@@ -19,6 +19,8 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       color: var(--text);
@@ -32,7 +34,7 @@
       background-position: 0 0, 0 0;
     }
 
-    .container { max-width: 780px; margin: 0 auto; }
+    .container { max-width: 820px; margin: 0 auto; }
 
     /* Header */
     header { margin-bottom: 52px; }
@@ -68,7 +70,7 @@
     .bio {
       font-size: 1.01rem;
       color: #334155;
-      max-width: 660px;
+      max-width: 680px;
       margin-bottom: 24px;
     }
 
@@ -177,7 +179,7 @@
     }
 
     /* Sections & Cards */
-    section { margin-bottom: 46px; }
+    section { margin-bottom: 48px; }
 
     h2 {
       font-size: 1.25rem;
@@ -209,25 +211,38 @@
     }
 
     .card h3 {
-      font-size: 1.13rem;
+      font-size: 1.12rem;
       letter-spacing: -0.01em;
       margin-bottom: 4px;
     }
 
     .meta {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--subtle);
-      margin-bottom: 13px;
+      margin-bottom: 12px;
+    }
+
+    .card p.desc {
+      font-size: 0.93rem;
+      color: #334155;
+      line-height: 1.58;
     }
 
     .card ul {
       padding-left: 18px;
       margin-bottom: 18px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: #334155;
     }
 
     .card li { margin-bottom: 6px; }
+
+    .compact-list {
+      margin-bottom: 0 !important;
+      font-size: 0.9rem !important;
+    }
+
+    .compact-list li { margin-bottom: 7px; }
 
     /* Badges */
     .badge {
@@ -250,7 +265,7 @@
     /* Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
     }
 
@@ -258,8 +273,6 @@
       margin-bottom: 0;
       padding: 20px;
     }
-
-    .grid .meta { margin-bottom: 0; }
 
     footer {
       text-align: center;
@@ -270,7 +283,6 @@
       border-top: 1px solid var(--border);
     }
 
-    /* Reduced motion accessibility */
     @media (prefers-reduced-motion: reduce) {
       .btn-live::after, .live-dot::after { animation: none; }
     }
@@ -278,14 +290,15 @@
 </head>
 <body>
   <div class="container">
+    <!-- 1. Hero -->
     <header>
-      <span class="eyebrow">Human-AI Interaction · Portfolio</span>
+      <span class="eyebrow">Human-AI Interaction · Cognitive Science · Computing Arts</span>
       <h1>Jayden Kim</h1>
-      <p class="subtitle">Student Researcher · Developer · Musician</p>
+      <p class="subtitle">Student Researcher · Developer · Musician · SIS Junior</p>
       <p class="bio">
         High school junior at Seoul International School exploring <strong>Human-AI Interaction</strong>—how
-        conversational AI shapes human cognition, bias, and creativity. Bridging computer science, cognitive
-        science, and the arts.
+        conversational AI shapes human cognition, bias, self-esteem, and creativity. Bridging computer science,
+        cognitive science, and the arts.
       </p>
       <div class="links">
         <a class="btn btn-primary" href="#research">View Research</a>
@@ -293,26 +306,28 @@
       </div>
     </header>
 
+    <!-- 2. Research -->
     <section id="research">
-      <h2>Published &amp; Ongoing Research</h2>
+      <h2>Research</h2>
 
       <div class="card card-featured">
-        <span class="badge">Published · JEI</span>
+        <span class="badge">Published · JEI · Sep 2026</span>
         <h3>Generative AI Usage &amp; Human Self-Esteem</h3>
         <p class="meta">First-Author Research Paper · Journal of Emerging Investigators (Article 25-237)</p>
         <ul>
-          <li>Surveyed 121 adults to investigate the relationship between generative AI usage frequency and performance-related self-esteem.</li>
-          <li>Found no significant direct correlation between general usage frequency and performance self-esteem, motivating follow-up work on specific Human-AI collaboration contexts.</li>
+          <li>Surveyed 121 adults to examine the relationship between generative AI usage frequency, social comparison, and performance-related self-esteem.</li>
+          <li>Found no significant direct correlation between general AI usage frequency and performance self-esteem, motivating follow-up research on specific Human-AI collaboration contexts.</li>
         </ul>
-      <div class="links">
-        <a class="btn btn-primary" href="https://emerginginvestigators.org/articles/25-237" target="_blank" rel="noopener noreferrer">Read Article</a>
-        <a class="btn" href="https://emerginginvestigators.org/articles/25-237/pdf" target="_blank" rel="noopener noreferrer">PDF</a>
-        <a class="btn btn-live" href="./JEI2026/extended_survey_for_jei.html">
-          <span class="live-dot" aria-hidden="true"></span>
-          Take Survey &amp; See Live Results
-        </a>
+        <div class="links">
+          <a class="btn btn-primary" href="https://emerginginvestigators.org/articles/25-237" target="_blank" rel="noopener noreferrer">Read Article</a>
+          <a class="btn" href="https://emerginginvestigators.org/articles/25-237/pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+          <a class="btn btn-live" href="./JEI2026/extended_survey_for_jei.html">
+            <span class="live-dot" aria-hidden="true"></span>
+            Take Survey &amp; See Live Results
+          </a>
+        </div>
       </div>
-      </div>
+
       <div class="card">
         <span class="badge badge-muted">In Progress · NHSJS</span>
         <h3>Investigation on Differences Between Memory-Based and Memoryless LLM Systems</h3>
@@ -320,33 +335,91 @@
       </div>
     </section>
 
+    <!-- 3. Creative & Applied Projects -->
     <section id="creative">
       <h2>Creative &amp; Applied Projects</h2>
       <div class="card">
         <span class="badge badge-muted">In Progress</span>
         <h3>Human Timing vs. Machine Precision</h3>
         <p class="meta">Audio-Visual Exploration of Rhythm &amp; Perception</p>
-        <p style="font-size: 0.95rem; color: #334155;">
+        <p class="desc">
           A short mixed-media demo contrasting quantized/algorithmic drum programming with live human drumming
           in Logic Pro, paired with original visual artwork exploring how humans perceive precision versus groove.
+          Builds on 3 years of percussion, visual art, and the Stanford CCRMA Recording Art program.
         </p>
       </div>
     </section>
 
-    <section id="about">
-      <h2>Beyond the Lab</h2>
+    <!-- 4. Community Impact & Leadership -->
+    <section id="impact">
+      <h2>Community Impact &amp; Leadership</h2>
       <div class="grid">
         <div class="card">
-          <h3>Coding &amp; Problem Solving</h3>
-          <p class="meta">USACO Bronze · Python &amp; Data Analysis</p>
+          <span class="badge badge-muted">Founder &amp; Leader · Gr. 10–11</span>
+          <h3>Samaritan Vital</h3>
+          <p class="meta">Digital Wellbeing &amp; AI Literacy Platform</p>
+          <p class="desc">
+            Rebranded a school organization into a digital wellbeing platform publishing AI art content and
+            developing practical AI literacy guides for teens.
+          </p>
         </div>
+
         <div class="card">
-          <h3>Teaching &amp; Service</h3>
-          <p class="meta">Free Writing Workshop for younger students · Community music performances</p>
+          <span class="badge badge-muted">Founder &amp; Tutor · Gr. 10–11</span>
+          <h3>Writing Workshop</h3>
+          <p class="meta">Free Creative &amp; Essay Tutoring</p>
+          <p class="desc">
+            Runs free writing and revision workshops for younger SIS students to reduce over-reliance on AI,
+            build confidence, and mentor future peer tutors.
+          </p>
         </div>
+
         <div class="card">
-          <h3>Arts &amp; Music</h3>
-          <p class="meta">Drums (3 yrs) · Visual Art (3 yrs) · Stanford Summer Logic Pro Workshop</p>
+          <span class="badge badge-muted">Docent · Gr. 10–11</span>
+          <h3>Seoul Robot &amp; AI Museum</h3>
+          <p class="meta">Regular Exhibition Volunteer</p>
+          <p class="desc">
+            Supports seasonal and quarterly exhibitions at the Seoul Robot &amp; AI Museum in Dobong-gu,
+            connecting interests in AI and robotics to community outreach.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Honors, Training & Clubs -->
+    <section id="background">
+      <h2>Honors, Training &amp; Clubs</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Honors &amp; Awards</h3>
+          <ul class="compact-list">
+            <li><strong>HIR</strong> — Outstanding Writing Content (Gr. 11)</li>
+            <li><strong>KIMEA</strong> — Gold Medal, Percussion (Gr. 10)</li>
+            <li><strong>USACO</strong> — Bronze Division (Gr. 10)</li>
+            <li><strong>Honor Roll</strong> — Award of Excellence (Gr. 9–10)</li>
+            <li><strong>Spanish DELE</strong> — A2 Certification (Gr. 9)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Programs &amp; Coursework</h3>
+          <ul class="compact-list">
+            <li><strong>Stanford CCRMA</strong> — Recording Art (Gr. 11)</li>
+            <li><strong>Brown Pre-College</strong> Program (Gr. 10)</li>
+            <li><strong>JHU CTY</strong> Summer Program (Gr. 9)</li>
+            <li><strong>Coursera</strong> — AI for Creative Work (U-Mich)</li>
+            <li><strong>Coursera</strong> — Game Design (CalArts) &amp; Software Dev</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Clubs &amp; Music</h3>
+          <ul class="compact-list">
+            <li><strong>Tri-M Music Honor Society</strong> — Community &amp; senior center percussion performances</li>
+            <li><strong>Coding Club</strong> — Member/Officer (Gr. 9–11)</li>
+            <li><strong>Kaleidoscope</strong> — Writing &amp; Literary Anthology</li>
+            <li><strong>GIN</strong> — Global Issues Network</li>
+          </ul>
         </div>
       </div>
     </section>
